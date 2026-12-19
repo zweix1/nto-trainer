@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>НТО Тренажёр — Информационная безопасность</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#F3F3F3;--card:#FFFFFF;--border:#E5E5E5;--text:#323130;--text2:#605E5C;--text3:#A19F9D;--accent:#0067C0;--accent-hover:#005A9E;--accent-light:#DEECF9;--success:#107C10;--error:#A4262C;--warning:#FFB900;--shadow-sm:0 2px 4px rgba(0,0,0,.04);--shadow-md:0 4px 8px rgba(0,0,0,.08);--code-bg:#FAFAFA}
+body.dark{--bg:#1F1F1F;--card:#2D2D2D;--border:#404040;--text:#F3F3F3;--text2:#D1D1D1;--text3:#A19F9D;--accent:#4CC2FF;--accent-hover:#66CDFF;--accent-light:#004578;--success:#6CCB5F;--error:#F1707B;--code-bg:#1A1A1A}
+body{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;min-height:100vh}
+code,pre{font-family:'Cascadia Code','Consolas',monospace;font-size:.9em}
+code{background:var(--code-bg);padding:2px 6px;border-radius:3px;border:1px solid var(--border)}
+pre{background:var(--code-bg);padding:14px;overflow-x:auto;border:1px solid var(--border);border-radius:4px;margin:12px 0;line-height:1.5;white-space:pre-wrap}
+pre code{background:none;border:none;padding:0}
+.app-header{background:var(--card);border-bottom:1px solid var(--border);box-shadow:var(--shadow-sm);padding:12px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:200;flex-wrap:wrap;gap:8px}
+.header-left{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.app-title{font-size:18px;font-weight:600}
+.app-subtitle{font-size:13px;color:var(--text2)}
+.header-right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.profile-badge{padding:6px 12px;background:var(--accent-light);color:var(--accent);border-radius:4px;font-size:13px;font-weight:500}
+.btn-icon{background:var(--card);border:1px solid var(--border);border-radius:4px;width:36px;height:36px;cursor:pointer;font-size:16px;transition:.15s}
+.btn-icon:hover{border-color:var(--accent)}
+.layout{display:flex;min-height:calc(100vh - 61px)}
+.sidebar{width:270px;background:var(--card);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0}
+.sidebar-nav{padding:18px 0;flex:1;overflow-y:auto}
+.nav-section{margin-bottom:22px}
+.nav-label{font-size:11px;font-weight:600;text-transform:uppercase;color:var(--text3);letter-spacing:.5px;padding:0 18px 8px}
+.nav-link{display:block;padding:8px 18px;color:var(--text2);text-decoration:none;font-size:14px;border-left:3px solid transparent;transition:.15s;cursor:pointer}
+.nav-link:hover{background:var(--bg);color:var(--text)}
+.nav-link.active{background:var(--accent-light);color:var(--accent);border-left-color:var(--accent);font-weight:500}
+.filter-list{list-style:none}
+.filter-btn{display:block;width:100%;text-align:left;padding:7px 18px;background:none;border:none;border-left:3px solid transparent;color:var(--text2);font-size:14px;cursor:pointer;font-family:inherit;transition:.15s}
+.filter-btn:hover{background:var(--bg);color:var(--text)}
+.filter-btn.active{background:var(--accent-light);color:var(--accent);border-left-color:var(--accent);font-weight:500}
+.progress-card{margin:6px 18px;padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:6px}
+.progress-row{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;color:var(--text2)}
+.progress-row strong{color:var(--text)}
+.progress-bar{height:6px;background:var(--border);border-radius:3px;margin-top:8px;overflow:hidden}
+.progress-fill{height:100%;background:var(--accent);width:0%;transition:width .4s}
+.sidebar-footer{padding:14px 18px;border-top:1px solid var(--border)}
+.footer-link{display:block;font-size:13px;color:var(--accent);text-decoration:none;padding:6px 0}
+.footer-link:hover{color:var(--accent-hover);text-decoration:underline}
+.main{flex:1;padding:28px;overflow-y:auto;min-width:0}
+.section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:12px;flex-wrap:wrap}
+.section-title{font-size:22px;font-weight:600}
+.filter-select{padding:8px 12px;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--text);font-size:14px;font-family:inherit;cursor:pointer}
+.btn{padding:8px 14px;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--text);font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;transition:.15s;text-decoration:none;display:inline-block}
+.btn:hover{border-color:var(--accent)}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.btn-secondary{background:var(--bg)}
+.tasks-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:18px}
+.task-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:20px;box-shadow:var(--shadow-sm);transition:.2s}
+.task-card:hover{box-shadow:var(--shadow-md)}
+.task-card.solved{border-color:var(--success)}
+.task-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.task-meta{display:flex;gap:8px;align-items:center}
+.task-cat{font-size:11px;font-weight:600;text-transform:uppercase;color:var(--text3);letter-spacing:.5px}
+.task-diff{font-size:11px;font-weight:600;padding:3px 8px;border-radius:3px;text-transform:uppercase}
+.diff-easy{background:rgba(16,124,16,.12);color:var(--success)}
+.diff-medium{background:rgba(255,185,0,.18);color:#B8860B}
+.diff-hard{background:rgba(164,38,44,.12);color:var(--error)}
+.task-pts{font-size:14px;font-weight:600;color:var(--accent)}
+.task-title{font-size:17px;font-weight:600;margin-bottom:10px}
+.task-desc{font-size:14px;color:var(--text2);margin-bottom:14px;line-height:1.6}
+.task-actions{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.hint-block,.writeup-block{display:none;margin:12px 0;padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:6px;font-size:13px;color:var(--text2);line-height:1.6}
+.hint-block strong,.writeup-block strong{color:var(--text);display:block;margin-bottom:6px}
+.flag-form{margin-top:14px}
+.input-row{display:flex;gap:8px}
+.flag-input{flex:1;padding:9px 12px;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--text);font-family:'Cascadia Code','Consolas',monospace;font-size:14px}
+.flag-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-light)}
+.flag-result{margin-top:8px;font-size:13px;font-weight:500;min-height:18px}
+.flag-result.ok{color:var(--success)}
+.flag-result.err{color:var(--error)}
+.theory-intro{color:var(--text2);margin-bottom:22px;font-size:15px}
+.theory-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.theory-card-link{cursor:pointer}
+.theory-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:20px;box-shadow:var(--shadow-sm);transition:.2s}
+.theory-card:hover{border-color:var(--accent);box-shadow:var(--shadow-md)}
+.theory-card-head{font-size:11px;font-weight:600;text-transform:uppercase;color:var(--accent);letter-spacing:.5px;margin-bottom:8px}
+.theory-card h3{font-size:17px;margin-bottom:10px;color:var(--text)}
+.theory-card-preview{font-size:13px;color:var(--accent)}
+.theory-article{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:30px;box-shadow:var(--shadow-sm);max-width:1000px}
+.theory-breadcrumb{font-size:13px;color:var(--text2);margin-bottom:18px}
+.theory-breadcrumb a{color:var(--accent);text-decoration:none;cursor:pointer}
+.theory-content h2{font-size:24px;margin:22px 0 14px}
+.theory-content h3{font-size:18px;margin:20px 0 10px}
+.theory-content p{margin:10px 0;color:var(--text2);line-height:1.7}
+.theory-content ul,.theory-content ol{margin:10px 0 10px 24px;color:var(--text2)}
+.theory-content li{margin:6px 0}
+.theory-content table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+.theory-content th,.theory-content td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+.theory-content th{background:var(--bg);font-weight:600}
+.admin-form{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:24px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:14px;margin-bottom:28px}
+.form-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group label{font-size:13px;font-weight:500;color:var(--text2)}
+.form-control{padding:9px 12px;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--text);font-size:14px;font-family:inherit}
+.form-control:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-light)}
+textarea.form-control{resize:vertical;font-family:'Cascadia Code','Consolas',monospace;font-size:13px}
+.tasks-list{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.task-list-item{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--card);border:1px solid var(--border);border-radius:4px;font-size:13px;flex-wrap:wrap}
+.task-list-cat{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase}
+.task-list-title{flex:1;font-weight:500;min-width:160px}
+.task-list-diff{padding:2px 6px;border-radius:3px;background:var(--bg);font-size:11px}
+.task-list-pts{color:var(--accent);font-weight:600}
+.task-list-id{color:var(--text3);font-family:'Cascadia Code','Consolas',monospace;font-size:12px}
+.sandbox{position:fixed;top:0;right:0;height:100vh;width:560px;max-width:100vw;background:var(--card);border-left:1px solid var(--border);box-shadow:-4px 0 16px rgba(0,0,0,.12);transform:translateX(100%);transition:transform .28s ease;z-index:300;display:flex;flex-direction:column}
+.sandbox.open{transform:translateX(0)}
+.sb-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border)}
+.sb-title{font-size:15px;font-weight:600}
+.sb-tabs{display:flex;border-bottom:1px solid var(--border)}
+.sb-tab{flex:1;padding:10px;background:var(--bg);border:none;border-right:1px solid var(--border);color:var(--text2);font-size:13px;font-weight:500;cursor:pointer;font-family:inherit}
+.sb-tab.active{background:var(--card);color:var(--accent);border-bottom:2px solid var(--accent)}
+.sb-body{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.sb-pane{flex:1;display:none;flex-direction:column;overflow:hidden}
+.sb-pane.active{display:flex}
+.sb-toolbar{display:flex;gap:8px;padding:10px 14px;flex-wrap:wrap;align-items:center}
+.sb-toolbar .btn{font-size:12px;padding:6px 10px}
+.sb-status{font-size:12px;color:var(--text3);margin-left:auto}
+.code-area{flex:1;display:flex;flex-direction:column;overflow:hidden;padding:0 14px}
+.code-editor{width:100%;flex:1;min-height:160px;resize:none;border:1px solid var(--border);border-radius:6px;background:var(--code-bg);color:var(--text);font-family:'Cascadia Code','Consolas',monospace;font-size:13px;padding:12px;line-height:1.5;tab-size:4}
+.code-editor:focus{outline:none;border-color:var(--accent)}
+.output-box{height:180px;overflow-y:auto;background:var(--code-bg);border:1px solid var(--border);border-radius:6px;margin:10px 14px;padding:10px;font-family:'Cascadia Code','Consolas',monospace;font-size:12.5px;line-height:1.5;white-space:pre-wrap;color:var(--text2)}
+.output-box .out-err{color:var(--error)}
+.output-box .out-ok{color:var(--success)}
+.output-box .out-sys{color:var(--accent)}
+.quick-chars{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;border-top:1px solid var(--border);background:var(--bg)}
+.qc-btn{min-width:38px;padding:8px 10px;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--text);font-family:'Cascadia Code','Consolas',monospace;font-size:13px;cursor:pointer}
+.qc-btn:hover{border-color:var(--accent);color:var(--accent)}
+.qc-btn.wide{min-width:64px}
+.term-wrap{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.term-output{flex:1;overflow-y:auto;background:var(--code-bg);margin:12px 14px 0;padding:12px;border:1px solid var(--border);border-radius:6px;font-family:'Cascadia Code','Consolas',monospace;font-size:12.5px;line-height:1.55;white-space:pre-wrap;color:var(--text)}
+.term-line-cmd{color:var(--accent)}
+.term-line-err{color:var(--error)}
+.term-line-ok{color:var(--success)}
+.term-line-dim{color:var(--text3)}
+.term-input-row{display:flex;align-items:center;gap:6px;padding:10px 14px;border-top:1px solid var(--border)}
+.term-prompt{font-family:'Cascadia Code','Consolas',monospace;font-size:13px;color:var(--success);white-space:nowrap}
+.term-input{flex:1;border:none;background:transparent;color:var(--text);font-family:'Cascadia Code','Consolas',monospace;font-size:13px}
+.term-input:focus{outline:none}
+.sb-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:290;opacity:0;pointer-events:none;transition:.2s}
+.sb-backdrop.show{opacity:1;pointer-events:auto}
+@media(max-width:900px){.layout{flex-direction:column}.sidebar{width:100%;border-right:none;border-bottom:1px solid var(--border)}.tasks-grid{grid-template-columns:1fr}.main{padding:18px}.form-row{grid-template-columns:1fr}}
+@media(max-width:768px){.sandbox{top:auto;bottom:0;left:0;right:0;width:100%;height:78vh;border-left:none;border-top:1px solid var(--border);border-radius:14px 14px 0 0;transform:translateY(100%)}.sandbox.open{transform:translateY(0)}.profile-badge{display:none}}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-left">
+    <h1 class="app-title">НТО Тренажёр</h1>
+    <span class="app-subtitle">Информационная безопасность · Insec</span>
+  </div>
+  <div class="header-right">
+    <button class="btn btn-primary" id="sandboxBtn">Песочница (Python / Терминал)</button>
+    <span class="profile-badge">Профиль: Insec</span>
+    <button class="btn-icon" id="themeToggle" title="Тема">🌙</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-label">Режим</div>
+        <a class="nav-link" data-view="practice">Практикум (24 задачи)</a>
+        <a class="nav-link" data-view="theory">База знаний и документация</a>
+        <a class="nav-link" data-view="manage">Добавить материал</a>
+      </div>
+      <div class="nav-section" id="catSection">
+        <div class="nav-label">Категории</div>
+        <ul class="filter-list" id="categoryFilter"></ul>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">Лабораторные</div>
+        <a class="nav-link" data-view="lab-headers">Headers Lab</a>
+        <a class="nav-link" data-view="lab-source">Source Lab</a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">Прогресс</div>
+        <div class="progress-card">
+          <div class="progress-row"><span>Всего задач</span><strong id="statTotal">24</strong></div>
+          <div class="progress-row"><span>Решено</span><strong id="statSolved">0</strong></div>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+      </div>
+    </nav>
+    <footer class="sidebar-footer">
+      <a href="https://my.ntcontest.ru/user/account" target="_blank" rel="noopener" class="footer-link">Личный кабинет участника НТО →</a>
+    </footer>
+  </aside>
+
+  <main class="main" id="mainView"></main>
+</div>
+
+<div class="sb-backdrop" id="sbBackdrop"></div>
+<aside class="sandbox" id="sandbox">
+  <div class="sb-head">
+    <span class="sb-title">Песочница</span>
+    <button class="btn btn-secondary" id="sbClose">Закрыть ✕</button>
+  </div>
+  <div class="sb-tabs">
+    <button class="sb-tab active" data-tab="py">Python</button>
+    <button class="sb-tab" data-tab="term">Терминал</button>
+  </div>
+  <div class="sb-body">
+    <div class="sb-pane active" data-pane="py">
+      <div class="sb-toolbar">
+        <button class="btn btn-primary" id="pyRun">▶ Запустить</button>
+        <button class="btn btn-secondary" id="pyClear">Очистить вывод</button>
+        <button class="btn btn-secondary" data-snippet="b64">Base64</button>
+        <button class="btn btn-secondary" data-snippet="xor">Перебор XOR</button>
+        <button class="btn btn-secondary" data-snippet="http">HTTP-запрос</button>
+        <button class="btn btn-secondary" data-snippet="hex">Hex→ASCII</button>
+        <span class="sb-status" id="pyStatus">Pyodide: не загружен</span>
+      </div>
+      <div class="code-area">
+        <textarea class="code-editor" id="pyEditor" spellcheck="false" placeholder="# Введите Python-код и нажмите Запустить&#10;import base64&#10;print(base64.b64decode('aGVsbG8=').decode())"></textarea>
+      </div>
+      <div class="output-box" id="pyOutput"></div>
+    </div>
+    <div class="sb-pane" data-pane="term">
+      <div class="term-wrap">
+        <div class="term-output" id="termOutput"></div>
+        <div class="term-input-row">
+          <span class="term-prompt">player@nto-lab:~$</span>
+          <input class="term-input" id="termInput" spellcheck="false" autocomplete="off" placeholder="help">
+        </div>
+      </div>
+    </div>
+    <div class="quick-chars" id="quickChars">
+      <button class="qc-btn" data-ins="{">{</button>
+      <button class="qc-btn" data-ins="}">}</button>
+      <button class="qc-btn" data-ins="_">_</button>
+      <button class="qc-btn" data-ins="|">|</button>
+      <button class="qc-btn" data-ins='"'>"</button>
+      <button class="qc-btn" data-ins="'">'</button>
+      <button class="qc-btn" data-ins="=">=</button>
+      <button class="qc-btn" data-ins=":">:</button>
+      <button class="qc-btn" data-ins="/">/</button>
+      <button class="qc-btn" data-ins="&gt;">&gt;</button>
+      <button class="qc-btn" data-ins="&amp;&amp;">&amp;&amp;</button>
+      <button class="qc-btn" data-ins="..">..</button>
+      <button class="qc-btn wide" data-ins="nto{}">nto{}</button>
+    </div>
+  </div>
+</aside>
+
+<script>
+/* ================= СОСТОЯНИЕ ================= */
+var CATS = {network:'Сети и протоколы',crypto:'Криптография',web:'Веб-безопасность',linux:'Linux',forensics:'Форензика',reverse:'Reverse'};
+var store = {
+  get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+var solved = new Set(store.get('nto_solved',[]));
+var extraTasks = store.get('nto_extra_tasks',[]);
+var extraTheory = store.get('nto_extra_theory',{});
+var nextId = 100;
+var currentView = 'practice';
+var currentCat = 'all';
+var currentDiff = 'all';
+
+function allTasks(){ return BASE_TASKS.concat(extraTasks); }
+function allTheory(){ var o={}; for(var k in THEORY)o[k]=THEORY[k]; for(var k2 in extraTheory)o[k2]=extraTheory[k2]; return o; }
+
+function sha256(text){
+  var buf = new TextEncoder().encode(text);
+  return crypto.subtle.digest('SHA-256', buf).then(function(h){
+    return Array.from(new Uint8Array(h)).map(function(b){return b.toString(16).padStart(2,'0')}).join('');
+  });
+}
+
+/* ================= ЗАДАЧИ (24) ================= */
+var BASE_TASKS = [
+{id:1,cat:'network',title:'Перехваченный HTTP-запрос',diff:'Easy',pts:100,flag:'nto{secretpass}',
+desc:'Аналитик перехватил HTTP-запрос:<br><code>GET /admin/secret HTTP/1.1<br>Host: internal.corp<br>Authorization: Basic YWRtaW46c2VjcmV0cGFzcw==<br>User-Agent: Mozilla/5.0</code><br>Определите пароль для авторизации.',
+hint:'Заголовок Authorization: Basic содержит учётные данные в Base64. Декодируйте значение после «Basic ».',
+writeup:'<p>Заголовок <code>Authorization: Basic</code> кодирует <code>login:password</code> в Base64.</p><p>Команда: <code>echo "YWRtaW46c2VjcmV0cGFzcw==" | base64 -d</code></p><p>Результат: <code>admin:secretpass</code>. Пароль: <code>secretpass</code>.</p>'},
+{id:2,cat:'network',title:'DNS TXT-запись',diff:'Easy',pts:100,flag:'nto{dns_secret}',
+desc:'В DNS-трафике обнаружена TXT-запись домена <code>flag.nto.local</code>:<br><code>flag.nto.local. 300 IN TXT "base64:bnRve2Ruc19zZWNyZXR9"</code><br>Извлеките флаг.',
+hint:'TXT-запись содержит Base64 после префикса «base64:».',
+writeup:'<p>Извлекаем часть после префикса: <code>bnRve2Ruc19zZWNyZXR9</code>.</p><p><code>echo "bnRve2Ruc19zZWNyZXR9" | base64 -d</code> → <code>nto{dns_secret}</code>.</p>'},
+{id:3,cat:'network',title:'TCP-сессия с XOR',diff:'Medium',pts:200,flag:'nto{tcp_analysis}',
+desc:'В дампе TCP-сессия:<br><code>Client → Server: HELLO<br>Server → Client: SEND_FLAG<br>Client → Server: XOR_KEY=42<br>Server → Client: \\x6e\\x74\\x6f\\x7b\\x74\\x63\\x70\\x5f\\x61\\x6e\\x61\\x6c\\x79\\x73\\x69\\x73\\x7d</code><br>Данные зашифрованы XOR с ключом 42. Расшифруйте.',
+hint:'XOR инволютивен: примените XOR к каждому байту с ключом 42 (0x2A).',
+writeup:'<p>Python:</p><pre><code>data = bytes([0x6e,0x74,0x6f,0x7b,0x74,0x63,0x70,0x5f,0x61,0x6e,0x61,0x6c,0x79,0x73,0x69,0x73,0x7d])\nkey = 42\nprint(bytes([b ^ key for b in data]).decode())</code></pre><p>Результат: <code>nto{tcp_analysis}</code>.</p>'},
+{id:4,cat:'network',title:'ICMP-туннель: hex → ASCII',diff:'Medium',pts:200,flag:'nto{icmp_tunnel}',
+desc:'В payload ICMP-пакетов найдены hex-данные:<br><code>74 6f 7b 69 63 6d 70 5f 74 75 6e 6e 65 6c 7d</code><br>Преобразуйте hex в ASCII.',
+hint:'Hex преобразуется через xxd или Python.',
+writeup:'<p><code>echo "746f7b69636d705f74756e6e656c7d" | xxd -r -p</code></p><p>Python: <code>bytes.fromhex("746f7b69636d705f74756e6e656c7d").decode()</code></p><p>Результат: <code>nto{icmp_tunnel}</code>.</p>'},
+{id:5,cat:'crypto',title:'Двойное Base64-кодирование',diff:'Easy',pts:100,flag:'nto{b64_nesting}',
+desc:'Строка: <code>TlRPe2I2NF9uZXN0aW5nfQ==</code><br>После первого декодирования Base64 результат снова закодирован. Найдите исходный флаг.',
+hint:'Примените декодирование Base64 дважды.',
+writeup:'<p>Python:</p><pre><code>import base64\ns = "TlRPe2I2NF9uZXN0aW5nfQ=="\nprint(base64.b64decode(base64.b64decode(s)).decode())</code></pre><p>Результат: <code>nto{b64_nesting}</code>.</p>'},
+{id:6,cat:'crypto',title:'ROT13 / шифр Цезаря',diff:'Easy',pts:100,flag:'nto{caesar_13_caesar}',
+desc:'Сообщение зашифровано шифром Цезаря со сдвигом 13:<br><code>agb{pnz_13_pnrfne}</code><br>Расшифруйте флаг.',
+hint:'Сдвиг 13 — это ROT13, инволюция.',
+writeup:'<p>Python: <code>import codecs; codecs.decode("agb{pnz_13_pnrfne}", "rot_13")</code></p><p>Результат: <code>nto{caesar_13_caesar}</code>.</p>'},
+{id:7,cat:'crypto',title:'XOR с известным префиксом',diff:'Medium',pts:200,flag:'nto{xor_single}',
+desc:'Зашифрованный текст (hex): <code>2a25382c2e213d2c2e213d2c2e213d</code><br>Ключ — один байт. Открытый текст начинается с «nto{». Найдите флаг.',
+hint:'Known-plaintext: первый байт «n» (0x6e) даёт ключ.',
+writeup:'<p>Первый байт шифротекста 0x2a, первый байт открытого 0x6e. Ключ: 0x2a ^ 0x6e = 0x44.</p><pre><code>cipher = bytes.fromhex("2a25382c2e213d2c2e213d2c2e213d")\nkey = ord("n") ^ cipher[0]\nprint(bytes([b ^ key for b in cipher]).decode())</code></pre><p>Результат: <code>nto{xor_single}</code>.</p>'},
+{id:8,cat:'crypto',title:'Подбор MD5 по словарю',diff:'Hard',pts:300,flag:'nto{password}',
+desc:'В базе данных хэш пароля: <code>5f4dcc3b5aa765d61d8327deb882cf99</code><br>Определите исходный пароль (распространённое слово из топ-10).',
+hint:'32 hex-символа = MD5. Проверьте password, 123456, admin, qwerty.',
+writeup:'<p>Хэш <code>5f4dcc3b5aa765d61d8327deb882cf99</code> — MD5 от слова «password».</p><p>Проверка: <code>echo -n "password" | md5sum</code></p><p>Флаг: <code>nto{password}</code>.</p>'},
+{id:9,cat:'web',title:'Декодирование cookie',diff:'Easy',pts:100,flag:'nto{guest}',
+desc:'После авторизации cookie:<br><code>session=eyJ1c2VyIjoiYWRtaW4iLCJyb2xlIjoiZ3Vlc3QifQ==</code><br>Декодируйте и найдите роль пользователя.',
+hint:'Cookie в Base64, внутри JSON.',
+writeup:'<p><code>echo "eyJ1c2VyIjoiYWRtaW4iLCJyb2xlIjoiZ3Vlc3QifQ==" | base64 -d</code></p><p>Результат: <code>{"user":"admin","role":"guest"}</code>. Роль: <code>guest</code>.</p>'},
+{id:10,cat:'web',title:'SQL-инъекция: обход авторизации',diff:'Medium',pts:200,flag:"nto{admin'--}",
+desc:'Форма входа уязвима:<br><code>SELECT * FROM users WHERE username=\'$input\' AND password=\'$pass\'</code><br>Введите payload для обхода авторизации (в качестве username).',
+hint:'Комментарий SQL (-- или #) игнорирует проверку пароля.',
+writeup:'<p>Payload: <code>admin\'--</code></p><p>Запрос: <code>... WHERE username=\'admin\'--\' AND password=\'...\'</code> — часть после <code>--</code> игнорируется.</p>'},
+{id:11,cat:'web',title:'LFI: Path Traversal',diff:'Medium',pts:200,flag:'nto{../../../etc/passwd}',
+desc:'Веб-приложение: <code>?page=home.html</code>. Файлы в <code>/var/www/html/</code>. Прочитайте <code>/etc/passwd</code> через LFI.',
+hint:'Последовательность «../» для выхода из директории.',
+writeup:'<p>Из <code>/var/www/html/</code> поднимаемся на 3 уровня: <code>../../../</code></p><p>URL: <code>?page=../../../etc/passwd</code></p>'},
+{id:12,cat:'web',title:'Кастомный HTTP-заголовок',diff:'Hard',pts:300,flag:'nto{X-NTO-Access: granted}',
+desc:'Сервер возвращает 403: «Access denied. Check X-NTO-Access header». Какой заголовок добавить?',
+hint:'Добавьте заголовок X-NTO-Access со значением granted.',
+writeup:'<p>curl: <code>curl -H "X-NTO-Access: granted" http://target</code></p><p>Python: <code>requests.get(url, headers={"X-NTO-Access": "granted"})</code></p>'},
+{id:13,cat:'linux',title:'Поиск SUID-файлов',diff:'Easy',pts:100,flag:'nto{find / -perm -4000}',
+desc:'В системе есть файл с SUID-битом, позволяющий выполнять команды от root. Найдите все файлы с SUID.',
+hint:'find с -perm -4000.',
+writeup:'<p><code>find / -perm -4000 2>/dev/null</code></p><p><code>-perm -4000</code> — установлен SUID-бит; <code>2>/dev/null</code> подавляет ошибки доступа.</p>'},
+{id:14,cat:'linux',title:'Анализ логов авторизации',diff:'Easy',pts:100,flag:'nto{grep "Failed password for admin" /var/log/auth.log}',
+desc:'В логе <code>/var/log/auth.log</code> найдите неудачные попытки входа пользователя «admin».',
+hint:'grep по паттерну.',
+writeup:'<p><code>grep "Failed password for admin" /var/log/auth.log</code></p><p>Подсчёт: <code>grep -c "Failed password for admin" /var/log/auth.log</code></p>'},
+{id:15,cat:'linux',title:'Переменная окружения FLAG',diff:'Medium',pts:200,flag:'nto{echo $FLAG}',
+desc:'Пароль сохранён в переменной окружения FLAG. Как вывести её значение?',
+hint:'echo $VAR.',
+writeup:'<p><code>echo $FLAG</code></p><p>Все переменные: <code>env</code> / <code>printenv</code>. Переменные процесса: <code>cat /proc/self/environ | tr \'\\0\' \'\\n\'</code></p>'},
+{id:16,cat:'linux',title:'Поиск процесса по порту',diff:'Hard',pts:300,flag:'nto{lsof -i :8080}',
+desc:'Найдите PID процесса, который слушает порт 8080.',
+hint:'lsof -i :PORT или ss.',
+writeup:'<p><code>lsof -i :8080</code> — процесс на порту 8080.</p><p>Альтернативы: <code>ss -tulpn | grep 8080</code>, <code>netstat -tulpn | grep 8080</code>.</p>'},
+{id:17,cat:'forensics',title:'Сигнатура файла (magic bytes)',diff:'Easy',pts:100,flag:'nto{PNG}',
+desc:'Файл без расширения, первые байты (hex):<br><code>89 50 4E 47 0D 0A 1A 0A</code><br>Определите тип файла.',
+hint:'Это magic bytes.',
+writeup:'<p>Magic bytes <code>89 50 4E 47 0D 0A 1A 0A</code> — сигнатура PNG. В ASCII: <code>‰PNG....</code></p><p>Проверка: <code>file image.dat</code> → «PNG image data».</p>'},
+{id:18,cat:'forensics',title:'Извлечение строк из бинарника',diff:'Easy',pts:100,flag:'nto{strings binary_file}',
+desc:'В бинарном файле скрыт флаг. Извлеките все строки длиной от 4 символов.',
+hint:'Утилита strings.',
+writeup:'<p><code>strings binary_file</code> — строки от 4 символов.</p><p><code>strings binary_file | grep "nto{"</code> — поиск флага.</p>'},
+{id:19,cat:'forensics',title:'EXIF-метаданные изображения',diff:'Medium',pts:200,flag:'nto{exiftool image.jpg}',
+desc:'В изображении в EXIF-данных скрыт флаг. Как извлечь метаданные?',
+hint:'exiftool.',
+writeup:'<p><code>exiftool image.jpg</code></p><p>Поиск: <code>exiftool image.jpg | grep -i flag</code></p><p>Альтернатива: <code>identify -verbose image.jpg</code>.</p>'},
+{id:20,cat:'forensics',title:'Скрытые файлы в ZIP-архиве',diff:'Hard',pts:300,flag:'nto{unzip -l archive.zip}',
+desc:'ZIP-архив содержит скрытый файл, не отображаемый в обычном списке. Как найти все файлы в архиве?',
+hint:'unzip -l.',
+writeup:'<p><code>unzip -l archive.zip</code> — просмотр содержимого, включая скрытые записи.</p><p>Альтернатива: <code>binwalk archive.zip</code>.</p>'},
+{id:21,cat:'reverse',title:'Разворот строки в Python',diff:'Easy',pts:100,flag:'nto{reverse}',
+desc:'Скрипт проверки пароля:<br><code>def check(pwd):<br>&nbsp;&nbsp;&nbsp;&nbsp;return pwd[::-1] == "otn{esrever}"</code><br>Какой правильный пароль?',
+hint:'[::-1] переворачивает строку.',
+writeup:'<p>Если <code>pwd[::-1] == "otn{esrever}"</code>, то <code>pwd == "nto{reverse}"</code>.</p><pre><code>pwd = "nto{reverse}"\nprint(pwd[::-1])  # otn{esrever}</code></pre>'},
+{id:22,cat:'reverse',title:'Восстановление алгоритма сдвига',diff:'Medium',pts:200,flag:'nto{secret_flag}',
+desc:'Функция шифрования:<br><code>def encrypt(s):<br>&nbsp;&nbsp;&nbsp;&nbsp;return "".join(chr(ord(c)+1) for c in s)</code><br>Зашифрованная строка: <code>"oup|tdfsfou|gmbh"</code>. Найдите исходную.',
+hint:'Сдвиг +1 → обратный -1.',
+writeup:'<pre><code>encrypted = "oup|tdfsfou|gmbh"\ndecrypted = "".join(chr(ord(c)-1) for c in encrypted)\nprint(decrypted)  # nto{secret_flag}</code></pre>'},
+{id:23,cat:'reverse',title:'Логическая уязвимость проверки пароля',diff:'Medium',pts:200,flag:'nto{flagadmin}',
+desc:'Код проверки:<br><code>if len(password) >= 8 and password[:4] == "flag":<br>&nbsp;&nbsp;&nbsp;&nbsp;if "admin" in password:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return True</code><br>Найдите минимальный пароль.',
+hint:'Префикс «flag», подстрока «admin», длина ≥ 8.',
+writeup:'<p>Условия: длина ≥ 8, префикс «flag», подстрока «admin».</p><p>Минимальный пароль: <code>flagadmin</code> (9 символов).</p>'},
+{id:24,cat:'reverse',title:'Анализ C-функции с XOR',diff:'Hard',pts:300,flag:'nto{c_reverse}',
+desc:'Фрагмент C:<br><code>char* decode(int* arr, int len) {<br>&nbsp;&nbsp;char* res = malloc(len+1);<br>&nbsp;&nbsp;for(int i=0; i&lt;len; i++)<br>&nbsp;&nbsp;&nbsp;&nbsp;res[i] = arr[i] ^ 0x42;<br>&nbsp;&nbsp;res[len] = 0;<br>&nbsp;&nbsp;return res;<br>}</code><br>Массив: {0x28, 0x37, 0x2d, 0x3e, 0x2e, 0x33, 0x2f, 0x3b, 0x2c, 0x30, 0x7d}. Расшифруйте.',
+hint:'XOR с 0x42 инволютивен.',
+writeup:'<pre><code>arr = [0x28,0x37,0x2d,0x3e,0x2e,0x33,0x2f,0x3b,0x2c,0x30,0x7d]\nkey = 0x42\nprint("".join(chr(b ^ key) for b in arr))  # nto{c_reverse}</code></pre>'}
+];
+
+/* ================= ТЕОРИЯ (6 модулей) =================
+   ВНИМАНИЕ: все закрывающие теги script внутри строк экранированы как <\/script>
+   Иначе HTML-парсер закроет скрипт и всё сломается. */
+var THEORY = {
+network:{title:'Сети и протоколы',html:
+'<h2>Сети и протоколы: как работает передача данных</h2>'+
+'<p>Любая сетевая задача на НТО сводится к одному: понять, что именно передаётся по проводу, и извлечь смысл. Сеть — это последовательность байт в строгих форматах.</p>'+
+'<h3>Модель TCP/IP и где искать артефакты</h3>'+
+'<table><tr><th>Уровень</th><th>OSI</th><th>Протоколы</th><th>Что ищем в дампе</th></tr>'+
+'<tr><td>Link</td><td>L1–L2</td><td>Ethernet, ARP</td><td>MAC, ARP-запросы</td></tr>'+
+'<tr><td>Internet</td><td>L3</td><td>IP, ICMP</td><td>IP, TTL, ICMP payload</td></tr>'+
+'<tr><td>Transport</td><td>L4</td><td>TCP, UDP</td><td>Порты, флаги SYN/ACK</td></tr>'+
+'<tr><td>Application</td><td>L5–L7</td><td>HTTP, DNS, FTP</td><td>Заголовки, тела, TXT-записи</td></tr></table>'+
+'<h3>HTTP-авторизация Basic</h3>'+
+'<p>Заголовок <code>Authorization: Basic &lt;token&gt;</code> кодирует пару <code>login:password</code> в Base64 без шифрования:</p>'+
+'<pre><code>echo "YWRtaW46c2VjcmV0cGFzcw==" | base64 -d\n# admin:secretpass\n\nimport base64\ntoken = "YWRtaW46c2VjcmV0cGFzcw=="\nprint(base64.b64decode(token).decode())</code></pre>'+
+'<h3>DNS TXT как канал скрытой передачи</h3>'+
+'<pre><code>dig flag.nto.local TXT +short\n"base64:bnRve2Ruc19zZWNyZXR9"\necho "bnRve2Ruc19zZWNyZXR9" | base64 -d   # nto{dns_secret}</code></pre>'+
+'<h3>ICMP-туннели и XOR в payload</h3>'+
+'<pre><code>cipher = bytes.fromhex("6e746f7b7463705f616e616c797369737d")\nkey = cipher[0] ^ ord(\'n\')\nprint(bytes([b ^ key for b in cipher]).decode())</code></pre>'+
+'<h3>Hex → ASCII</h3>'+
+'<pre><code>echo "746f7b69636d705f74756e6e656c7d" | xxd -r -p\nbytes.fromhex("746f7b69636d705f74756e6e656c7d").decode()</code></pre>'+
+'<h3>Шпаргалка: стандартные порты</h3>'+
+'<table><tr><th>Порт</th><th>Протокол</th><th>Назначение</th></tr>'+
+'<tr><td>21</td><td>TCP</td><td>FTP</td></tr><tr><td>22</td><td>TCP</td><td>SSH</td></tr>'+
+'<tr><td>53</td><td>UDP/TCP</td><td>DNS</td></tr><tr><td>80</td><td>TCP</td><td>HTTP</td></tr>'+
+'<tr><td>443</td><td>TCP</td><td>HTTPS</td></tr><tr><td>3306</td><td>TCP</td><td>MySQL</td></tr>'+
+'<tr><td>8080</td><td>TCP</td><td>HTTP-alt</td></tr></table>'+
+'<h3>Ключевые команды tcpdump</h3>'+
+'<pre><code>tcpdump -r capture.pcap -A -n\ntcpdump -r capture.pcap port 80\ntcpdump -r capture.pcap icmp</code></pre>'},
+
+crypto:{title:'Криптография и кодирование',html:
+'<h2>Криптография и кодирование: от Base64 до RSA</h2>'+
+'<p>Криптозадачи делятся на кодирование (обратимо без ключа) и шифрование (требует ключ). Base64, Hex, Base32 — кодировки, а не шифры.</p>'+
+'<h3>Многослойное кодирование</h3>'+
+'<pre><code>import base64\ndef decode_layers(s, max_iter=10):\n    for _ in range(max_iter):\n        try:\n            d = base64.b64decode(s).decode("utf-8")\n            if d.isprintable(): s = d; continue\n        except Exception: pass\n        try:\n            d = bytes.fromhex(s).decode("utf-8")\n            if d.isprintable(): s = d; continue\n        except Exception: pass\n        break\n    return s\nprint(decode_layers("TlRPe2I2NF9uZXN0aW5nfQ=="))</code></pre>'+
+'<h3>Шифр Цезаря и ROT13</h3>'+
+'<pre><code>import codecs\nprint(codecs.decode("agb{pnz_13_pnrfne}", "rot_13"))\n\ndef caesar(s, shift):\n    out = []\n    for ch in s:\n        if ch.isalpha():\n            base = ord("A") if ch.isupper() else ord("a")\n            out.append(chr((ord(ch) - base + shift) % 26 + base))\n        else: out.append(ch)\n    return "".join(out)</code></pre>'+
+'<h3>Однобайтовый XOR и known-plaintext</h3>'+
+'<pre><code>cipher = bytes.fromhex("2a25382c2e213d2c2e213d2c2e213d")\nkey = cipher[0] ^ ord("n")\nprint(bytes([b ^ key for b in cipher]).decode())\n# перебор без known-plaintext:\nfor k in range(256):\n    p = bytes([b ^ k for b in cipher]).decode(errors="ignore")\n    if p.isprintable() and "nto" in p: print(k, p)</code></pre>'+
+'<h3>Многобайтовый (repeating-key) XOR</h3>'+
+'<pre><code>def rxor(data, key):\n    return bytes([b ^ key[i % len(key)] for i, b in enumerate(data)])</code></pre>'+
+'<h3>Хэши: MD5, SHA-1, SHA-256</h3>'+
+'<table><tr><th>Алгоритм</th><th>Длина hex</th><th>Пример</th></tr>'+
+'<tr><td>MD5</td><td>32</td><td>5f4dcc3b5aa765d61d8327deb882cf99</td></tr>'+
+'<tr><td>SHA-1</td><td>40</td><td>aaf4c61ddcc5e8a2dabede0f3b482cd9aea9434d</td></tr>'+
+'<tr><td>SHA-256</td><td>64</td><td>5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8</td></tr></table>'+
+'<pre><code>import hashlib\nh = "5f4dcc3b5aa765d61d8327deb882cf99"\nfor w in ["password","123456","admin","qwerty"]:\n    if hashlib.md5(w.encode()).hexdigest() == h:\n        print("Found:", w)</code></pre>'+
+'<h3>Базовые уязвимости RSA</h3>'+
+'<p>1. Малые модули (n = p*q факторизуется):</p>'+
+'<pre><code>from sympy import factorint\nn = 3233\np, q = list(factorint(n).keys())\nphi = (p-1)*(q-1)\ne = 17\nd = pow(e, -1, phi)\nprint(pow(2790, d, n))   # 65</code></pre>'+
+'<p>2. Малая экспонента e=3:</p>'+
+'<pre><code>from gmpy2 import iroot\nm, exact = iroot(c, 3)\nif exact: print(int(m))</code></pre>'},
+
+web:{title:'Веб-безопасность',html:
+'<h2>Веб-безопасность: от cookies до LFI</h2>'+
+'<p>Веб-задачи проверяют умение читать HTTP на уровне байт: заголовки, cookies, тела, комментарии в HTML. Нужны DevTools (F12) и curl / Python requests.</p>'+
+'<h3>Анализ cookies и JWT</h3>'+
+'<p>Cookie — строка key=value, часто в Base64. JWT имеет вид header.payload.signature, где первые две части — Base64URL-JSON. Без проверки подписи JWT — это просто кодирование.</p>'+
+'<pre><code>import base64, json\ntoken = "eyJ1c2VyIjoiYWRtaW4iLCJyb2xlIjoiZ3Vlc3QifQ=="\nprint(json.loads(base64.b64decode(token)))\n\ndef b64url_decode(s):\n    s += "=" * (4 - len(s) % 4)\n    return base64.urlsafe_b64decode(s)\njwt = "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyIjoiYWRtaW4ifQ.abc"\nheader, payload, _ = jwt.split(".")\nprint(json.loads(b64url_decode(payload)))</code></pre>'+
+'<h3>SQL-инъекции: обход авторизации</h3>'+
+'<p>Payload <code>admin\'--</code> превращает запрос в <code>... WHERE username=\'admin\'--\' AND password=...</code> — всё после -- игнорируется.</p>'+
+'<table><tr><th>Payload</th><th>Эффект</th></tr>'+
+'<tr><td><code>\' OR \'1\'=\'1\' --</code></td><td>Вход как первый пользователь</td></tr>'+
+'<tr><td><code>\' UNION SELECT 1,2,3 --</code></td><td>Извлечение данных из таблиц</td></tr>'+
+'<tr><td><code>admin\' #</code></td><td>Комментарий в MySQL</td></tr></table>'+
+'<h3>LFI / Path Traversal</h3>'+
+'<pre><code>include($_GET[\'page\'] . ".php");   # уязвимо\n# ?page=../../../etc/passwd</code></pre>'+
+'<p>Полезные файлы: /etc/passwd, /etc/shadow, /proc/self/environ, /app/flag.txt.</p>'+
+'<h3>Кастомные HTTP-заголовки</h3>'+
+'<pre><code>import requests\nresp = requests.get("http://target/lab/headers", headers={\n    "X-NTO-Access": "granted",\n    "User-Agent": "NTO-Agent/1.0"})\nprint(resp.status_code, resp.text)</code></pre>'+
+'<h3>Поиск скрытого в HTML</h3>'+
+'<p>Ищите в исходнике комментарии и JS-переменные: флаг может лежать в <code>&lt;!-- ... --&gt;</code> или в <code>var hint=...</code>. Открывайте DevTools → Elements → Ctrl+F по словам flag, nto, secret.</p>'+
+'<h3>Шпаргалка: коды HTTP</h3>'+
+'<table><tr><th>Код</th><th>Смысл</th><th>Действие</th></tr>'+
+'<tr><td>200</td><td>OK</td><td>Читать тело</td></tr>'+
+'<tr><td>301/302</td><td>Redirect</td><td>Смотреть Location</td></tr>'+
+'<tr><td>401</td><td>Unauthorized</td><td>Нужна авторизация</td></tr>'+
+'<tr><td>403</td><td>Forbidden</td><td>Проверить заголовки/cookies/IP</td></tr>'+
+'<tr><td>404</td><td>Not Found</td><td>Пробовать robots.txt, /admin</td></tr>'+
+'<tr><td>500</td><td>Server Error</td><td>Возможна сработавшая инъекция</td></tr></table>'},
+
+linux:{title:'Linux и администрирование',html:
+'<h2>Linux и администрирование: права, поиск, логи</h2>'+
+'<p>Linux-задачи проверяют find, grep, chmod, ps, lsof — стандартные POSIX-утилиты.</p>'+
+'<h3>Права доступа и SUID-бит</h3>'+
+'<p>Права — 10 символов -rwxrwxrwx: тип + три тройки (владелец/группа/остальные). SUID запускает программу с правами владельца (часто root) — классический вектор привилегий:</p>'+
+'<pre><code>find / -perm -4000 -type f 2>/dev/null   # все SUID-файлы\n# 4000=SUID, 2000=SGID, 1000=sticky\n# 0755=rwxr-xr-x, 0644=rw-r--r--, 0777=rwxrwxrwx\nchmod u+s /path/to/binary</code></pre>'+
+'<h3>Поиск файлов (find)</h3>'+
+'<pre><code>find / -name "flag*" 2>/dev/null\nfind / -name "*.txt" -mtime -1\nfind / -size +10M\nfind / -type f -exec grep -l "nto{" {} +</code></pre>'+
+'<h3>Фильтрация логов: grep, awk, sed</h3>'+
+'<pre><code>grep "Failed password" /var/log/auth.log\ngrep -c "Failed password" /var/log/auth.log\ngrep -i "error" /var/log/syslog\ngrep -rE "error|warning" /var/log/\nawk -F: \'{print $1}\' /etc/passwd\nsed -n \'10,20p\' logfile\nsed \'s/old/new/g\' file\n# конвейер: топ пользователей с неудачными входами\ngrep "Failed" /var/log/auth.log | awk \'{print $9}\' | sort | uniq -c | sort -rn</code></pre>'+
+'<h3>Переменные окружения</h3>'+
+'<pre><code>echo $FLAG\nenv | printenv FLAG\nexport FLAG=secret\ncat /proc/self/environ | tr \'\\0\' \'\\n\'</code></pre>'+
+'<h3>Процессы и сетевые соединения</h3>'+
+'<pre><code>ps aux | grep python\nlsof -i :8080\nlsof -i TCP -sTCP:LISTEN\nss -tulpn\nls -l /proc/&lt;PID&gt;/exe</code></pre>'+
+'<h3>Шпаргалка: ключевые файлы</h3>'+
+'<table><tr><th>Путь</th><th>Содержимое</th></tr>'+
+'<tr><td>/etc/passwd</td><td>Пользователи системы</td></tr>'+
+'<tr><td>/etc/shadow</td><td>Хэши паролей (root)</td></tr>'+
+'<tr><td>/var/log/auth.log</td><td>Журнал авторизации (Debian)</td></tr>'+
+'<tr><td>/var/log/secure</td><td>Журнал авторизации (RHEL)</td></tr>'+
+'<tr><td>/proc/self/environ</td><td>Переменные окружения процесса</td></tr></table>'},
+
+forensics:{title:'Форензика и стеганография',html:
+'<h2>Форензика и стеганография: поиск скрытого в файлах</h2>'+
+'<p>Форензика — извлечение информации из артефактов: битых файлов, дампов, логов, изображений. Ключ — знать, где прячется флаг.</p>'+
+'<h3>Magic bytes — сигнатуры файлов</h3>'+
+'<p>Тип определяется первыми байтами, а не расширением:</p>'+
+'<table><tr><th>Формат</th><th>Magic (hex)</th><th>ASCII</th></tr>'+
+'<tr><td>PNG</td><td>89 50 4E 47 0D 0A 1A 0A</td><td>.PNG....</td></tr>'+
+'<tr><td>JPEG</td><td>FF D8 FF</td><td>...</td></tr>'+
+'<tr><td>GIF89a</td><td>47 49 46 38 39 61</td><td>GIF89a</td></tr>'+
+'<tr><td>PDF</td><td>25 50 44 46</td><td>%PDF</td></tr>'+
+'<tr><td>ZIP</td><td>50 4B 03 04</td><td>PK..</td></tr>'+
+'<tr><td>GZIP</td><td>1F 8B</td><td>..</td></tr>'+
+'<tr><td>ELF</td><td>7F 45 4C 46</td><td>.ELF</td></tr>'+
+'<tr><td>PE (.exe)</td><td>4D 5A</td><td>MZ</td></tr></table>'+
+'<pre><code>file image.dat\nxxd -l 16 image.dat\n# Python\nwith open("image.dat","rb") as f:\n    h = f.read(8)\n    if h[:4] == b"\\x89PNG": print("PNG")\n    elif h[:3] == b"\\xff\\xd8\\xff": print("JPEG")</code></pre>'+
+'<h3>Восстановление битого заголовка</h3>'+
+'<pre><code>python3 -c "\nwith open(\'broken.png\',\'r+b\') as f:\n    f.write(b\'\\x89PNG\\r\\n\\x1a\\n\')"   # дописать magic bytes</code></pre>'+
+'<h3>Извлечение строк (strings)</h3>'+
+'<pre><code>strings binary_file\nstrings -n 8 binary_file\nstrings binary_file | grep -i "nto"</code></pre>'+
+'<h3>EXIF-метаданные</h3>'+
+'<p>В JPEG/TIFF сегмент APP1 хранит камеру, дату, GPS и комментарий автора — там часто флаг:</p>'+
+'<pre><code>exiftool image.jpg\nexiftool image.jpg | grep -i comment</code></pre>'+
+'<h3>Скрытые данные в архивах и дампах</h3>'+
+'<pre><code>unzip -l archive.zip\nbinwalk archive.zip        # поиск вложенных структур\nbinwalk -e archive.zip     # извлечение\ngrep -oP \'nto\\{\\K[^}]+\' access.log</code></pre>'+
+'<h3>Шпаргалка: порядок действий</h3>'+
+'<ol><li><code>file target</code> — тип</li><li><code>xxd -l 32 target</code> — magic bytes</li><li><code>strings target | grep -i flag</code></li><li><code>binwalk target</code> — вложенные структуры</li><li><code>exiftool target</code> — метаданные</li><li>Для PNG/BMP — <code>zsteg</code></li></ol>'},
+
+reverse:{title:'Обратная разработка и анализ кода',html:
+'<h2>Обратная разработка и анализ кода</h2>'+
+'<p>Reverse-задачи — чтение чужого кода (Python, C) и восстановление исходных данных по алгоритму преобразования. Навык — «прокрутить» алгоритм в обратную сторону.</p>'+
+'<h3>Чтение Python-скриптов</h3>'+
+'<ol><li>Прочитать функцию построчно</li><li>Выделить преобразования: срезы, циклы, XOR, сдвиги</li><li>Развернуть их в обратном порядке</li><li>Проверить, запустив скрипт с найденным паролем</li></ol>'+
+'<pre><code>def check(pwd):\n    return pwd[::-1] == "otn{esrever}"\n# [::-1] — разворот. Значит pwd = reverse("otn{esrever}") = "nto{reverse}"\nassert check("nto{reverse}")</code></pre>'+
+'<h3>Побитовые и строковые преобразования</h3>'+
+'<pre><code>def encrypt(s):\n    return "".join(chr(ord(c) + 1) for c in s)\nencrypted = "oup|tdfsfou|gmbh"\ndecrypted = "".join(chr(ord(c) - 1) for c in encrypted)\nprint(decrypted)   # nto{secret_flag}\n\n# XOR инволютивен: a^k^k = a\ncipher = [0x28,0x37,0x2d,0x3e,0x2e,0x33,0x2f,0x3b,0x2c,0x30,0x7d]\nplain = "".join(chr(b ^ 0x42) for b in cipher)\nprint(plain)   # nto{c_reverse}</code></pre>'+
+'<h3>Логические ошибки в проверке</h3>'+
+'<pre><code>def check(password):\n    if len(password) >= 8 and password[:4] == "flag":\n        if "admin" in password:\n            return True\n    return False\n# Условия: len>=8, префикс "flag", подстрока "admin"\n# Минимум: "flagadmin"\nassert check("flagadmin")</code></pre>'+
+'<h3>Дизассемблирование .pyc</h3>'+
+'<pre><code>import dis, marshal\nwith open("script.pyc","rb") as f:\n    f.read(16)          # magic+flags+timestamp+size (Python 3.7+)\n    code = marshal.load(f)\ndis.dis(code)</code></pre>'+
+'<h3>Анализ C-кода</h3>'+
+'<pre><code>char* decode(int* arr, int len) {\n    char* res = malloc(len + 1);\n    for (int i = 0; i < len; i++)\n        res[i] = arr[i] ^ 0x42;\n    res[len] = 0;\n    return res;\n}\n# Python один в один:\narr = [0x28,0x37,0x2d,0x3e,0x2e,0x33,0x2f,0x3b,0x2c,0x30,0x7d]\nprint("".join(chr(b ^ 0x42) for b in arr))   # nto{c_reverse}</code></pre>'+
+'<h3>Реверс бинарников</h3>'+
+'<pre><code>strings binary | grep "nto"\nltrace ./binary      # библиотечные вызовы\nstrace ./binary      # системные вызовы\nobjdump -d binary | less\nghidra / radare2     # полноценный реверс</code></pre>'+
+'<h3>Шпаргалка: прямое ↔ обратное</h3>'+
+'<table><tr><th>Прямое</th><th>Обратное</th></tr>'+
+'<tr><td><code>s[::-1]</code></td><td>ещё один разворот</td></tr>'+
+'<tr><td><code>chr(ord(c)+k)</code></td><td><code>chr(ord(c)-k)</code></td></tr>'+
+'<tr><td><code>x ^ key</code></td><td>тот же XOR</td></tr>'+
+'<tr><td>Base64 encode</td><td>Base64 decode</td></tr>'+
+'<tr><td>ROT13</td><td>ROT13</td></tr>'+
+'<tr><td>URL encode</td><td><code>urllib.parse.unquote</code></td></tr></table>'}
+};
+
+/* ================= РЕНДЕР ================= */
+function renderNav(){
+  document.querySelectorAll('.nav-link[data-view]').forEach(function(a){
+    a.classList.toggle('active', a.dataset.view === currentView);
+  });
+  document.getElementById('catSection').style.display = currentView === 'practice' ? '' : 'none';
+}
+function renderCategoryFilter(){
+  var ul = document.getElementById('categoryFilter');
+  var html = '<li><button class="filter-btn'+(currentCat==='all'?' active':'')+'" data-cat="all">Все задачи</button></li>';
+  Object.keys(CATS).forEach(function(k){
+    html += '<li><button class="filter-btn'+(currentCat===k?' active':'')+'" data-cat="'+k+'">'+CATS[k]+'</button></li>';
+  });
+  ul.innerHTML = html;
+}
+function taskCard(t){
+  var done = solved.has(t.id);
+  return '<article class="task-card'+(done?' solved':'')+'" data-id="'+t.id+'">'+
+    '<div class="task-head"><div class="task-meta"><span class="task-cat">'+t.cat.toUpperCase()+'</span>'+
+    '<span class="task-diff diff-'+t.diff.toLowerCase()+'">'+t.diff+'</span></div>'+
+    '<span class="task-pts">'+t.pts+' pts</span></div>'+
+    '<h3 class="task-title">'+t.title+'</h3>'+
+    '<div class="task-desc">'+t.desc+'</div>'+
+    '<div class="task-actions">'+
+    '<button class="btn btn-secondary" data-action="hint" data-id="'+t.id+'">Подсказка</button>'+
+    '<button class="btn btn-secondary" data-action="writeup" data-id="'+t.id+'">Технический разбор</button></div>'+
+    '<div class="hint-block" id="hint-'+t.id+'"><strong>Подсказка:</strong>'+t.hint+'</div>'+
+    '<div class="writeup-block" id="wu-'+t.id+'"><strong>Технический разбор:</strong>'+t.writeup+'</div>'+
+    '<form class="flag-form" data-task-id="'+t.id+'">'+
+    '<div class="input-row"><input type="text" class="flag-input" placeholder="nto{...}" required pattern="nto\\{.+\\}" title="Формат: nto{...}">'+
+    '<button type="submit" class="btn btn-primary">Проверить</button></div>'+
+    '<div class="flag-result" id="result-'+t.id+'"></div></form></article>';
+}
+function renderPractice(){
+  var list = allTasks().filter(function(t){
+    return (currentCat === 'all' || t.cat === currentCat) && (currentDiff === 'all' || t.diff === currentDiff);
+  });
+  document.getElementById('mainView').innerHTML =
+    '<div class="section-header"><h2 class="section-title">Практикум</h2>'+
+    '<select class="filter-select" id="diffFilter">'+
+    '<option value="all">Все уровни</option><option value="Easy">Easy (100 pts)</option>'+
+    '<option value="Medium">Medium (200 pts)</option><option value="Hard">Hard (300 pts)</option></select></div>'+
+    '<div class="tasks-grid">'+list.map(taskCard).join('')+'</div>';
+  document.getElementById('diffFilter').value = currentDiff;
+}
+function renderTheoryList(){
+  var th = allTheory();
+  var html = '<h2 class="section-title">База знаний · '+Object.keys(th).length+' модулей</h2>'+
+    '<p class="theory-intro">Полный справочник по темам НТО (профиль «Информационная безопасность», курс Insec). Каждый модуль содержит теорию, примеры кода на Python, команды Linux и таблицы-шпаргалки.</p>'+
+    '<div class="theory-grid">';
+  Object.keys(th).forEach(function(k){
+    html += '<div class="theory-card-link" data-cat="'+k+'"><div class="theory-card">'+
+      '<div class="theory-card-head">'+k.toUpperCase()+'</div><h3>'+th[k].title+'</h3>'+
+      '<p class="theory-card-preview">Открыть модуль →</p></div></div>';
+  });
+  html += '</div>';
+  document.getElementById('mainView').innerHTML = html;
+}
+function renderTheoryArticle(cat){
+  var th = allTheory()[cat];
+  if(!th){ renderTheoryList(); return; }
+  document.getElementById('mainView').innerHTML =
+    '<article class="theory-article"><div class="theory-breadcrumb"><a id="backTheory">Все модули</a> / <span>'+th.title+'</span></div>'+
+    '<div class="theory-content">'+th.html+'</div></article>';
+}
+function renderManage(){
+  var catOpts = Object.keys(CATS).map(function(k){return '<option value="'+k+'">'+CATS[k]+'</option>'}).join('');
+  document.getElementById('mainView').innerHTML =
+    '<h2 class="section-title">Добавить задачу</h2>'+
+    '<form class="admin-form" id="formTask">'+
+    '<div class="form-row">'+
+    '<div class="form-group"><label>Категория</label><select name="category" class="form-control">'+catOpts+'</select></div>'+
+    '<div class="form-group"><label>Сложность</label><select name="difficulty" class="form-control"><option>Easy</option><option>Medium</option><option>Hard</option></select></div>'+
+    '<div class="form-group"><label>Баллы</label><input type="number" name="points" value="100" class="form-control"></div></div>'+
+    '<div class="form-group"><label>Название</label><input type="text" name="title" required class="form-control"></div>'+
+    '<div class="form-group"><label>Описание (HTML)</label><textarea name="description" rows="4" required class="form-control"></textarea></div>'+
+    '<div class="form-group"><label>Флаг (nto{...})</label><input type="text" name="flag" required pattern="nto\\{.+\\}" class="form-control"></div>'+
+    '<div class="form-group"><label>Подсказка</label><textarea name="hint" rows="2" class="form-control"></textarea></div>'+
+    '<div class="form-group"><label>Технический разбор (HTML)</label><textarea name="writeup" rows="5" class="form-control"></textarea></div>'+
+    '<button type="submit" class="btn btn-primary">Добавить задачу</button></form>'+
+    '<h2 class="section-title" style="margin-top:36px">Добавить теоретический модуль</h2>'+
+    '<form class="admin-form" id="formTheory">'+
+    '<div class="form-row">'+
+    '<div class="form-group"><label>Категория (ключ)</label><input type="text" name="category" required class="form-control" placeholder="network, crypto, web, linux, forensics, reverse"></div>'+
+    '<div class="form-group"><label>Название</label><input type="text" name="title" required class="form-control"></div></div>'+
+    '<div class="form-group"><label>Содержание (HTML)</label><textarea name="content" rows="10" required class="form-control" placeholder="&lt;h2&gt;Заголовок&lt;/h2&gt;&lt;p&gt;...&lt;/p&gt;"></textarea></div>'+
+    '<button type="submit" class="btn btn-primary">Сохранить модуль</button></form>'+
+    '<h2 class="section-title" style="margin-top:36px">Задачи в базе ('+allTasks().length+')</h2>'+
+    '<div class="tasks-list">'+allTasks().map(function(t){
+      return '<div class="task-list-item"><span class="task-list-cat">'+t.cat.toUpperCase()+'</span>'+
+        '<span class="task-list-title">'+t.title+'</span><span class="task-list-diff">'+t.diff+'</span>'+
+        '<span class="task-list-pts">'+t.pts+' pts</span><span class="task-list-id">#'+t.id+'</span></div>';
+    }).join('')+'</div>';
+}
+function renderLabHeaders(){
+  document.getElementById('mainView').innerHTML =
+    '<article class="theory-article"><div class="theory-breadcrumb"><a id="backL">← Назад</a></div>'+
+    '<h2>Лабораторная: HTTP-заголовки</h2>'+
+    '<p>Сервер требует два заголовка. Откройте песочницу → Терминал и выполните:</p>'+
+    '<pre><code>curl -H "X-NTO-Access: granted" -A "NTO-Agent" /lab/headers</code></pre>'+
+    '<p>Без заголовков сервер вернёт 403 Forbidden. С правильными — флаг.</p>'+
+    '<p>Флаг этой лабы: <code>nto{headers_lab_completed}</code>.</p></article>';
+}
+function renderLabSource(){
+  document.getElementById('mainView').innerHTML =
+    '<article class="theory-article"><div class="theory-breadcrumb"><a id="backL">← Назад</a></div>'+
+    '<h2>Лабораторная: исходный код и cookies</h2>'+
+    '<p>Флаг спрятан в HTML-комментарии и в cookie страницы. Откройте песочницу → Терминал:</p>'+
+    '<pre><code>curl /lab/source</code></pre>'+
+    '<p>Или через DevTools браузера: F12 → Application → Cookies → найдите lab_hint.</p>'+
+    '<p>Флаг этой лабы: <code>nto{source_code_lab}</code>.</p></article>';
+}
+function routeView(){
+  renderNav();
+  if(currentView === 'practice'){ renderCategoryFilter(); renderPractice(); }
+  else if(currentView === 'theory'){ renderTheoryList(); }
+  else if(currentView === 'manage'){ renderManage(); }
+  else if(currentView === 'lab-headers'){ renderLabHeaders(); }
+  else if(currentView === 'lab-source'){ renderLabSource(); }
+}
+function updateProgress(){
+  var total = allTasks().length;
+  document.getElementById('statTotal').textContent = total;
+  document.getElementById('statSolved').textContent = solved.size;
+  document.getElementById('progressFill').style.width = Math.round(solved.size/total*100) + '%';
+}
+
+/* ================= ДЕЛЕГИРОВАНИЕ СОБЫТИЙ ================= */
+document.addEventListener('click', function(e){
+  var navLink = e.target.closest('.nav-link[data-view]');
+  if(navLink){ currentView = navLink.dataset.view; routeView(); return; }
+
+  var filterBtn = e.target.closest('.filter-btn[data-cat]');
+  if(filterBtn){ currentCat = filterBtn.dataset.cat; renderCategoryFilter(); renderPractice(); return; }
+
+  var actionBtn = e.target.closest('[data-action]');
+  if(actionBtn){
+    var id = actionBtn.dataset.id;
+    var blockId = actionBtn.dataset.action === 'hint' ? 'hint-'+id : 'wu-'+id;
+    var block = document.getElementById(blockId);
+    if(block){ block.style.display = block.style.display === 'block' ? 'none' : 'block'; }
+    return;
+  }
+
+  var theoryLink = e.target.closest('.theory-card-link[data-cat]');
+  if(theoryLink){ renderTheoryArticle(theoryLink.dataset.cat); return; }
+
+  if(e.target.id === 'backTheory' || e.target.id === 'backL'){ currentView = 'practice'; routeView(); return; }
+
+  var snippetBtn = e.target.closest('[data-snippet]');
+  if(snippetBtn){
+    var snippets = {
+      b64: 'import base64\ntoken = "YWRtaW46c2VjcmV0cGFzcw=="\nprint(base64.b64decode(token).decode())\ns = "TlRPe2I2NF9uZXN0aW5nfQ=="\nprint(base64.b64decode(base64.b64decode(s)).decode())',
+      xor: 'cipher = bytes.fromhex("2a25382c2e213d2c2e213d2c2e213d")\nkey = cipher[0] ^ ord("n")\nprint("key =", hex(key))\nprint(bytes([b ^ key for b in cipher]).decode())\nfor k in range(256):\n    p = bytes([b ^ k for b in cipher]).decode(errors="ignore")\n    if "nto" in p:\n        print(k, p)',
+      http: '# requests нет в Pyodide — используйте вкладку Терминал:\n# curl -H "X-NTO-Access: granted" -A "NTO-Agent" /lab/headers\nprint("Откройте вкладку Терминал и выполните curl")',
+      hex: 'data = "746f7b69636d705f74756e6e656c7d"\nprint(bytes.fromhex(data).decode())\nprint("nto{test}".encode().hex())'
+    };
+    if(snippets[snippetBtn.dataset.snippet]){
+      document.getElementById('pyEditor').value = snippets[snippetBtn.dataset.snippet];
+      ensurePyodide();
+    }
+    return;
+  }
+
+  var qcBtn = e.target.closest('.qc-btn[data-ins]');
+  if(qcBtn){
+    var ins = qcBtn.dataset.ins;
+    var active = document.activeElement;
+    var field = (active && (active.id === 'pyEditor' || active.id === 'termInput')) ? active : document.getElementById('pyEditor');
+    var s = field.selectionStart, en = field.selectionEnd;
+    field.value = field.value.slice(0, s) + ins + field.value.slice(en);
+    field.selectionStart = field.selectionEnd = s + ins.length;
+    field.focus();
+    return;
+  }
+});
+
+document.addEventListener('submit', function(e){
+  var form = e.target.closest('.flag-form');
+  if(form){
+    e.preventDefault();
+    var id = parseInt(form.dataset.taskId);
+    var input = form.querySelector('.flag-input');
+    var res = document.getElementById('result-'+id);
+    var task = allTasks().filter(function(t){return t.id===id})[0];
+    if(!task) return;
+    Promise.all([sha256(input.value.trim()), sha256(task.flag)]).then(function(hs){
+      if(hs[0] === hs[1]){
+        res.textContent = '✓ Верно! Флаг принят.';
+        res.className = 'flag-result ok';
+        solved.add(id);
+        store.set('nto_solved', Array.from(solved));
+        form.closest('.task-card').classList.add('solved');
+        updateProgress();
+      } else {
+        res.textContent = '✗ Неверный флаг. Попробуйте ещё раз.';
+        res.className = 'flag-result err';
+      }
+    });
+    return;
+  }
+  if(e.target.id === 'formTask'){
+    e.preventDefault();
+    var f = e.target;
+    extraTasks.push({id:nextId++, cat:f.category.value, title:f.title.value, desc:f.description.value,
+      diff:f.difficulty.value, pts:parseInt(f.points.value)||100, flag:f.flag.value.trim(),
+      hint:f.hint.value, writeup:f.writeup.value});
+    store.set('nto_extra_tasks', extraTasks);
+    f.reset();
+    renderManage();
+  }
+  if(e.target.id === 'formTheory'){
+    e.preventDefault();
+    var f2 = e.target;
+    extraTheory[f2.category.value.trim().toLowerCase()] = {title:f2.title.value, html:f2.content.value};
+    store.set('nto_extra_theory', extraTheory);
+    f2.reset();
+    renderManage();
+  }
+});
+
+document.addEventListener('change', function(e){
+  if(e.target.id === 'diffFilter'){ currentDiff = e.target.value; renderPractice(); }
+});
+
+/* ================= ТЕМЫ ================= */
+var themeBtn = document.getElementById('themeToggle');
+if(store.get('nto_theme','light') === 'dark'){ document.body.classList.add('dark'); themeBtn.textContent = '☀️'; }
+themeBtn.addEventListener('click', function(){
+  document.body.classList.toggle('dark');
+  var d = document.body.classList.contains('dark');
+  themeBtn.textContent = d ? '☀️' : '🌙';
+  store.set('nto_theme', d ? 'dark' : 'light');
+});
+
+/* ================= ПЕСОЧНИЦА ================= */
+var sandbox = document.getElementById('sandbox');
+var sbBackdrop = document.getElementById('sbBackdrop');
+document.getElementById('sandboxBtn').addEventListener('click', function(){
+  sandbox.classList.add('open'); sbBackdrop.classList.add('show'); ensurePyodide();
+});
+document.getElementById('sbClose').addEventListener('click', function(){
+  sandbox.classList.remove('open'); sbBackdrop.classList.remove('show');
+});
+sbBackdrop.addEventListener('click', function(){
+  sandbox.classList.remove('open'); sbBackdrop.classList.remove('show');
+});
+document.addEventListener('click', function(e){
+  var tab = e.target.closest('.sb-tab[data-tab]');
+  if(tab){
+    document.querySelectorAll('.sb-tab').forEach(function(x){x.classList.remove('active')});
+    document.querySelectorAll('.sb-pane').forEach(function(x){x.classList.remove('active')});
+    tab.classList.add('active');
+    document.querySelector('.sb-pane[data-pane="'+tab.dataset.tab+'"]').classList.add('active');
+    if(tab.dataset.tab === 'py') ensurePyodide();
+  }
+});
+document.getElementById('pyRun').addEventListener('click', function(){
+  var code = document.getElementById('pyEditor').value;
+  if(!code.trim()) return;
+  if(!pyodide){
+    pyLog('Загружаю Pyodide…', 'out-sys');
+    ensurePyodide();
+    var wait = setInterval(function(){ if(pyodide){ clearInterval(wait); runPy(code); } }, 300);
+    return;
+  }
+  runPy(code);
+});
+document.getElementById('pyClear').addEventListener('click', function(){
+  document.getElementById('pyOutput').innerHTML = '';
+});
+
+/* ================= PYODIDE ================= */
+var pyodide = null, pyLoading = false;
+function pyLog(text, cls){
+  var o = document.getElementById('pyOutput');
+  var d = document.createElement('div');
+  if(cls) d.className = cls;
+  d.textContent = text;
+  o.appendChild(d);
+  o.scrollTop = o.scrollHeight;
+}
+function ensurePyodide(){
+  if(pyodide || pyLoading) return;
+  pyLoading = true;
+  document.getElementById('pyStatus').textContent = 'Pyodide: загрузка…';
+  var s = document.createElement('script');
+  s.src = 'https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js';
+  s.onload = function(){
+    loadPyodide().then(function(p){
+      pyodide = p;
+      pyodide.setStdout({batched:function(x){pyLog(x)}});
+      pyodide.setStderr({batched:function(x){pyLog(x,'out-err')}});
+      document.getElementById('pyStatus').textContent = 'Pyodide: готов ✓';
+      pyLog('Python ' + pyodide.version + ' загружен. Готово к запуску.', 'out-ok');
+    }).catch(function(e){
+      document.getElementById('pyStatus').textContent = 'Ошибка загрузки';
+      pyLog('Ошибка: ' + e, 'out-err');
+    });
+  };
+  s.onerror = function(){
+    document.getElementById('pyStatus').textContent = 'Нет сети для Pyodide';
+    pyLog('Не удалось загрузить Pyodide (нет интернета).', 'out-err');
+  };
+  document.head.appendChild(s);
+}
+function runPy(code){
+  try{ pyodide.runPython(code); }catch(e){ pyLog(String(e), 'out-err'); }
+}
+
+/* ================= ТЕРМИНАЛ ================= */
+var VFS = {
+  'capture.pcap.txt': {perm:644, content:'GET /admin/secret HTTP/1.1\nHost: internal.corp\nAuthorization: Basic YWRtaW46c2VjcmV0cGFzcw==\nUser-Agent: Mozilla/5.0\n'},
+  'dns.txt': {perm:644, content:'flag.nto.local. 300 IN TXT "base64:bnRve2Ruc19zZWNyZXR9"\n'},
+  'tcp_session.txt': {perm:644, content:'Client -> Server: HELLO\nServer -> Client: SEND_FLAG\nClient -> Server: XOR_KEY=42\nServer -> Client: 6e746f7b7463705f616e616c797369737d\n'},
+  'icmp.hex': {perm:644, content:'746f7b69636d705f74756e6e656c7d\n'},
+  'auth.log': {perm:640, content:'Jan 10 12:01:22 server sshd[1234]: Failed password for admin from 10.0.0.5 port 22 ssh2\nJan 10 12:01:25 server sshd[1234]: Failed password for root from 10.0.0.5 port 22 ssh2\nJan 10 12:02:01 server sshd[1240]: Failed password for admin from 10.0.0.5 port 22 ssh2\nJan 10 12:05:33 server sshd[1255]: Accepted password for user1 from 10.0.0.9 port 22 ssh2\n'},
+  'server.log': {perm:644, content:'10.0.0.1 - - [10/Jan/2026:12:00:01] "GET /admin HTTP/1.1" 403\n10.0.0.2 - - [10/Jan/2026:12:00:05] "GET /flag HTTP/1.1" 200\n'},
+  'secret.bin': {perm:644, content:'\x00\x01JUNKDATA\x02\x03nto{strings_worked}\x04more junk here\x05'},
+  'dump.txt': {perm:644, content:'0000: 89 50 4e 47 0d 0a 1a 0a 00 00 00 0d 49 48 44 52\n0010: 00 00 03 20 00 00 02 58 08 02 00 00 00\n'},
+  'image.png': {perm:644, content:'\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR\x00\x00\x03 \x00\x00\x02X'},
+  'image.jpg': {perm:644, content:'\xff\xd8\xff\xe1Exif\x00\x00Comment: nto{exif_hidden_flag}\n'},
+  'archive.zip': {perm:644, content:'PK\x03\x04 hidden_flag.txt secret/data.bin'},
+  'script.py': {perm:644, content:'def check(pwd):\n    return pwd[::-1] == "otn{esrever}"\n'},
+  'cipher.hex': {perm:644, content:'2a25382c2e213d2c2e213d2c2e213d\n'},
+  'md5.txt': {perm:644, content:'5f4dcc3b5aa765d61d8327deb882cf99\n'},
+  'cookies.txt': {perm:644, content:'session=eyJ1c2VyIjoiYWRtaW4iLCJyb2xlIjoiZ3Vlc3QifQ==\n'},
+  'robots.txt': {perm:644, content:'User-agent: *\nDisallow: /admin\nDisallow: /secret_flag.txt\n'},
+  'flag.txt': {perm:644, content:'nto{found_with_find}\n'},
+  'setuid_tool': {perm:4755, content:'#!/bin/sh\n# SUID binary (root-owned)\n'},
+  'environ.txt': {perm:644, content:'PATH=/usr/bin\nHOME=/home/player\nFLAG=nto{env_demo_flag}\n'},
+  'etc/passwd': {perm:644, content:'root:x:0:0:root:/root:/bin/bash\nadmin:x:1000:1000::/home/admin:/bin/sh\n'}
+};
+var ENV = {PATH:'/usr/bin:/bin', HOME:'/home/player', FLAG:'nto{env_demo_flag}', USER:'player'};
+var termHistory = [], histIdx = -1;
+var termOut = document.getElementById('termOutput');
+var termIn = document.getElementById('termInput');
+
+function tprint(text, cls){
+  var d = document.createElement('div');
+  if(cls) d.className = cls;
+  d.textContent = text;
+  termOut.appendChild(d);
+  termOut.scrollTop = termOut.scrollHeight;
+}
+function tprintRaw(html){
+  var d = document.createElement('div');
+  d.innerHTML = html;
+  termOut.appendChild(d);
+  termOut.scrollTop = termOut.scrollHeight;
+}
+function fileContent(name){ return VFS[name] ? VFS[name].content : null; }
+function printableStrings(s, min){
+  min = min || 4;
+  var out = [], cur = '';
+  for(var i=0;i<s.length;i++){
+    var c = s.charCodeAt(i);
+    if(c >= 32 && c < 127){ cur += s[i]; }
+    else { if(cur.length >= min) out.push(cur); cur = ''; }
+  }
+  if(cur.length >= min) out.push(cur);
+  return out;
+}
+function hexDump(s){
+  var out = '';
+  for(var i=0;i<s.length;i+=16){
+    var slice = s.slice(i,i+16), hex=[], ascii=[];
+    for(var j=0;j<slice.length;j++){
+      var c = slice.charCodeAt(j);
+      hex.push(c.toString(16).padStart(2,'0'));
+      ascii.push((c>=32&&c<127)?slice[j]:'.');
+    }
+    while(hex.length<16) hex.push('  ');
+    out += i.toString(16).padStart(8,'0')+':  '+hex.join(' ').padEnd(48,' ')+'  '+ascii.join('')+'\n';
+  }
+  return out;
+}
+function b64decode(s){ try{ return atob(s.trim()); }catch(e){ return null; } }
+function b64encode(s){ return btoa(unescape(encodeURIComponent(s))); }
+
+/* ВАЖНО: закрывающий script в строке экранирован как <\/script> */
+var LABS = {
+  '/lab/headers': function(headers){
+    var ua = headers['User-Agent'] || headers['user-agent'] || '';
+    var x = headers['X-NTO-Access'] || headers['x-nto-access'] || '';
+    if(x === 'granted' && ua.indexOf('NTO') !== -1){
+      return {status:200, body:'Доступ разрешён. Флаг: nto{headers_lab_completed}'};
+    }
+    return {status:403, body:'403 Forbidden. Требуется X-NTO-Access: granted и User-Agent с подстрокой NTO.'};
+  },
+  '/lab/source': function(){
+    return {status:200, body:'<!-- Флаг: nto{source_code_lab} -->\n<script>var hint="nto{source_code_lab}";<\/script>\nSet-Cookie: lab_hint=nto{source_code_lab}', cookies:'lab_hint=nto{source_code_lab}'};
+  }
+};
+
+function runCommand(line){
+  var parts = line.trim().split(/\s+/).filter(Boolean);
+  if(!parts.length) return;
+  var cmd = parts[0], args = parts.slice(1);
+  var cmds = {
+    help: function(){
+      tprint('Доступные команды CTF-песочницы:');
+      tprint('  help, ls, cat <file>, grep [-i] <pat> <file>, base64 [-d] <file|str>');
+      tprint('  strings <file>, xxd <file>, xxd -r <file>, echo <text>, clear');
+      tprint('  find <path> [-name P] [-perm N], file <file>, env, printenv [VAR]');
+      tprint('  ps, lsof [-i :PORT], chmod N <file>, curl [-H "K:V"] [-A UA] <url>');
+      tprint('  python -c "код"  (через Pyodide)');
+    },
+    ls: function(){ tprint(Object.keys(VFS).join('\n')); },
+    cat: function(){
+      var c = fileContent(args[0]);
+      if(c === null) tprint('cat: '+args[0]+': No such file','term-line-err'); else tprint(c);
+    },
+    grep: function(){
+      var ci=false, rest=args.slice(), flags=[];
+      while(rest[0] && rest[0].charAt(0)==='-'){ flags.push(rest.shift()); }
+      ci = flags.indexOf('-i') !== -1;
+      var pat = rest[0], file = rest[1];
+      if(!pat){ tprint('usage: grep [-i] PATTERN FILE','term-line-err'); return; }
+      if(!file){ tprint('grep: укажите файл','term-line-err'); return; }
+      var src = fileContent(file) || '';
+      try{
+        var rx = new RegExp(pat, ci?'i':'');
+        var lines = src.split('\n').filter(function(l){ return rx.test(l); });
+        if(lines.length) tprint(lines.join('\n')); else tprint('(совпадений нет)','term-line-dim');
+      }catch(e){ tprint('grep: bad pattern','term-line-err'); }
+    },
+    base64: function(){
+      var dec=false, rest=args.slice();
+      while(rest[0] && rest[0].charAt(0)==='-'){ if(rest[0]==='-d') dec=true; rest.shift(); }
+      var data = rest[0] || '';
+      if(VFS[data]) data = fileContent(data);
+      if(dec){
+        var r = b64decode(data);
+        if(r === null) tprint('base64: invalid input','term-line-err'); else tprint(r);
+      } else tprint(b64encode(data));
+    },
+    strings: function(){
+      var c = fileContent(args[0]);
+      if(c === null){ tprint('strings: '+args[0]+': No such file','term-line-err'); return; }
+      tprint(printableStrings(c,4).join('\n'));
+    },
+    xxd: function(){
+      var rev=false, rest=args.slice();
+      while(rest[0] && rest[0].charAt(0)==='-'){ if(rest[0]==='-r') rev=true; rest.shift(); }
+      var c = fileContent(rest[0]);
+      if(c === null){ tprint('xxd: '+rest[0]+': No such file','term-line-err'); return; }
+      if(rev){
+        var hex = c.replace(/[^0-9a-fA-F]/g,'');
+        try{
+          var bytes = hex.match(/.{1,2}/g).map(function(b){ return String.fromCharCode(parseInt(b,16)); });
+          tprint(bytes.join(''));
+        }catch(e){ tprint('xxd -r: bad hex','term-line-err'); }
+      } else tprint(hexDump(c));
+    },
+    echo: function(){
+      var out = args.join(' ');
+      out = out.replace(/\$(\w+)/g, function(_,v){ return ENV[v] || ''; });
+      var idx = out.indexOf('>');
+      if(idx !== -1){
+        var file = out.slice(idx+1).trim();
+        VFS[file] = {perm:644, content: out.slice(0,idx)+'\n'};
+        tprint('записано в '+file);
+      } else tprint(out);
+    },
+    clear: function(){ termOut.innerHTML = ''; },
+    find: function(){
+      var name=null, perm=null;
+      for(var i=0;i<args.length;i++){
+        if(args[i]==='-name') name=args[++i];
+        else if(args[i]==='-perm') perm=args[++i];
+      }
+      var res=[];
+      Object.keys(VFS).forEach(function(f){
+        if(name){
+          var rx = new RegExp('^'+name.replace(/\*/g,'.*').replace(/\?/g,'.')+'$');
+          if(!rx.test(f)) return;
+        }
+        if(perm){
+          var p = parseInt(perm.replace('-',''),8);
+          if((VFS[f].perm & p) !== p) return;
+        }
+        res.push('/'+f);
+      });
+      tprint(res.join('\n') || '(ничего не найдено)');
+    },
+    file: function(){
+      var c = fileContent(args[0]);
+      if(c === null){ tprint(args[0]+': No such file','term-line-err'); return; }
+      var h = c.slice(0,4);
+      var t = 'data';
+      if(h.charCodeAt(0)===0x89 && h.charCodeAt(1)===0x50 && h.charCodeAt(2)===0x4E && h.charCodeAt(3)===0x47) t='PNG image data';
+      else if(h.charCodeAt(0)===0xFF && h.charCodeAt(1)===0xD8 && h.charCodeAt(2)===0xFF) t='JPEG image data';
+      else if(h.charCodeAt(0)===0x50 && h.charCodeAt(1)===0x4B && h.charCodeAt(2)===0x03 && h.charCodeAt(3)===0x04) t='Zip archive data';
+      else if(h.charCodeAt(0)===0x7F && h.slice(1,4)==='ELF') t='ELF 64-bit';
+      tprint(args[0]+': '+t);
+    },
+    env: function(){ tprint(Object.keys(ENV).map(function(k){return k+'='+ENV[k]}).join('\n')); },
+    printenv: function(){ if(args[0]) tprint(ENV[args[0]]||''); else cmds.env(); },
+    ps: function(){ tprint('PID   USER  COMMAND\n1     root  /sbin/init\n234   player  bash\n512   root  /usr/sbin/sshd\n8080  root  python3 -m http.server 8080'); },
+    lsof: function(){
+      var port=null;
+      for(var i=0;i<args.length;i++) if(args[i]==='-i') port=args[++i];
+      if(port){
+        var p = port.replace(':','');
+        tprint('COMMAND PID USER FD TYPE DEVICE SIZE/OFF NODE NAME\npython3 8080 root 3u IPv4 0 0 TCP *:'+p+' (LISTEN)');
+      } else tprint('usage: lsof -i :PORT','term-line-err');
+    },
+    chmod: function(){
+      var mode = parseInt(args[0],8), f = args[1];
+      if(VFS[f]){ VFS[f].perm = mode; tprint('права '+f+' изменены на '+mode.toString(8)); }
+      else tprint('chmod: '+f+': No such file','term-line-err');
+    },
+    curl: function(){
+      var headers={}, ua='curl/7.0', url=null;
+      for(var i=0;i<args.length;i++){
+        if(args[i]==='-H'){
+          var hv = args[++i]||'';
+          var ci = hv.indexOf(':');
+          if(ci !== -1) headers[hv.slice(0,ci).trim()] = hv.slice(ci+1).trim();
+        } else if(args[i]==='-A'){ ua = args[++i]||''; }
+        else if(args[i].charAt(0)!=='-'){ url = args[i]; }
+      }
+      headers['User-Agent'] = ua;
+      if(!url){ tprint('curl: no URL','term-line-err'); return; }
+      var key = url.replace(/^https?:\/\/[^/]+/,'').split('?')[0];
+      var lab = LABS[key];
+      if(!lab){ tprint('curl: (6) Could not resolve host (в песочнице доступны только /lab/headers и /lab/source)','term-line-err'); return; }
+      var r = lab(headers);
+      tprint('HTTP '+r.status);
+      if(r.cookies) tprint('Set-Cookie: '+r.cookies,'term-line-dim');
+      tprint(r.body);
+    },
+    python: function(){
+      if(args[0]==='-c'){
+        var code = args.slice(1).join(' ');
+        if(!pyodide){ tprint('Pyodide не загружен — откройте вкладку Python','term-line-err'); ensurePyodide(); return; }
+        try{
+          var out='';
+          pyodide.setStdout({batched:function(x){ out += x+'\n'; }});
+          pyodide.runPython(code);
+          if(out.trim()) tprint(out.trim());
+          pyodide.setStdout({batched:function(x){ pyLog(x); }});
+        }catch(e){ tprint(String(e),'term-line-err'); }
+      } else tprint('usage: python -c "код"','term-line-err');
+    }
+  };
+  if(cmds[cmd]) cmds[cmd]();
+  else tprint('command not found: '+cmd+' (введите help)','term-line-err');
+}
+
+termIn.addEventListener('keydown', function(e){
+  if(e.key === 'Enter'){
+    var line = termIn.value;
+    if(line.trim()){
+      tprintRaw('<span class="term-line-cmd">player@nto-lab:~$ '+line.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</span>');
+      termHistory.push(line); histIdx = termHistory.length;
+    }
+    termIn.value = '';
+    runCommand(line);
+  } else if(e.key === 'ArrowUp'){
+    if(histIdx > 0){ histIdx--; termIn.value = termHistory[histIdx] || ''; }
+    e.preventDefault();
+  } else if(e.key === 'ArrowDown'){
+    if(histIdx < termHistory.length-1){ histIdx++; termIn.value = termHistory[histIdx] || ''; }
+    else { histIdx = termHistory.length; termIn.value = ''; }
+    e.preventDefault();
+  }
+});
+
+/* ================= СТАРТ ================= */
+tprint('Добро пожаловать в Linux-песочницу НТО. Введите help для списка команд.','term-line-ok');
+tprint('Файлы задач доступны через ls. Попробуйте: cat capture.pcap.txt','term-line-dim');
+routeView();
+updateProgress();
+</script>
+</body>
+</html>
